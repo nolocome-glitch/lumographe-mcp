@@ -1,23 +1,69 @@
 # Lumographe DMX MCP
 
-Official Model Context Protocol (MCP) & local API documentation for **[Lumographe](https://lumographe.com/)** — the offline-first 2D/3D lighting plot and live DMX512 console for film, TV, and live sets on macOS, Windows, iPadOS, iOS, and Android.
+Official Model Context Protocol (MCP) & DMX API documentation for **[Lumographe](https://lumographe.com/)** — the offline-first 2D/3D lighting plot and live DMX512 console for film, TV, and live sets on macOS, Windows, iPadOS, iOS, and Android.
+
+## Streamable HTTP Endpoint & OAuth 2.1
+
+- **MCP Endpoint (Streamable HTTP)**: `https://mcp.lumographe.com/mcp`
+- **Authentication**: OAuth 2.1 with RFC 9728 Protected Resource Metadata (`https://lumographe.com/.well-known/oauth-protected-resource`)
+- **Official MCP Registry Manifest**: [`https://lumographe.com/server.json`](https://lumographe.com/server.json) (`com.lumographe/mcp`)
+- **OpenAPI 3.1 Specification**: [`https://lumographe.com/openapi.json`](https://lumographe.com/openapi.json)
+
+### Scoped Permissions & Safety Tiers
+
+Every AI agent requests least-privilege scopes, and every lighting mutation supports instant 1-step undo inside Lumographe:
+
+| Scope | Safety Tier | Capabilities |
+| --- | --- | --- |
+| `dmx:read` | Read-only | Inspect active show, 2D/3D plot fixtures, DMX patch addresses, universes, scenes, and fixture catalog (10,000+ fixtures). |
+| `plot:design` | Design | Add/move fixtures on the 2D/3D plot, auto-patch DMX addresses, place truss/walls/cameras, and prepare offline cues without live DMX output. |
+| `dmx:control` | Live Control | Recall scenes, set fixture intensities/CCT/colors, trigger sequences, and drive live Art-Net / sACN / CRMX output with explicit user consent. |
+
+## Quick Start
+
+### Claude Code
+
+```bash
+claude mcp add --transport http lumographe https://mcp.lumographe.com/mcp
+```
+
+### `mcp.json` (Cursor, VS Code, and MCP-compatible clients)
+
+```json
+{
+  "mcpServers": {
+    "lumographe": {
+      "url": "https://mcp.lumographe.com/mcp"
+    }
+  }
+}
+```
+
+### Claude.ai / ChatGPT
+
+Add `https://mcp.lumographe.com/mcp` under **Settings → Connectors** and sign in via OAuth 2.1.
 
 ## What You Can Automate via MCP & Local API
-- **Patch & inspect fixtures** across Art-Net, sACN (E1.31), and wireless DMX (CRMX) universes
-- **Control live lighting parameters** (dimmer, CCT, +/- green, HSI/RGBW, pixel mapping, cues, and scenes) from Claude, Cursor, or any MCP-compatible client
-- **Work completely offline** over a local set network with zero cloud dependency
+
+- **Patch & inspect fixtures** across Art-Net 4, sACN (E1.31), and wireless DMX (CRMX) universes
+- **Control live lighting parameters** (dimmer, CCT, +/- green, HSI/RGBW, pixel mapping, cues, and scenes) from Claude, ChatGPT, Gemini, Cursor, or any MCP-compatible client
+- **Work offline-first** on local set networks across macOS, Windows, iPad, iPhone, and Android
 
 ## Official Resources
+
 - **Website (EN)**: https://lumographe.com/
 - **Site (FR)**: https://lumographe.com/fr/
 - **MCP Integration Guide**: https://lumographe.com/mcp/
+- **AI Assistants Setup Guide**: https://lumographe.com/assistants-ia/
 - **Local API Documentation**: https://lumographe.com/docs/
+- **LLM & Agent Instructions**: https://lumographe.com/llms.txt
 - **Free DMX512 Address & DIP Switch Calculator**: https://lumographe.com/tools/dmx-address-calculator/
 - **Free Art-Net / sACN Universe & IP Converter**: https://lumographe.com/tools/artnet-sacn-converter/
 - **Cinema Fixture DMX Charts** (ARRI SkyPanel, Astera Titan, Aputure, Creamsource, Nanlux): https://lumographe.com/dmx-charts/
 - **Community**: https://www.reddit.com/r/Lumographe/ · https://x.com/lumographeapp
 
 ## Other Film Crew Tools by NOLO SAS
+
 - **[Listorama](https://getlistorama.com/en/)** — Camera, lighting, and grip equipment lists with rental house PDF quote import and A4 PDF/CSV export
 - **[Intermittor](https://intermittor.fr/)** — 507h counter, AEM PDF import, and ARE simulator for French film & stage crew (Annexes 8 & 10)
 - **[Luminator](https://luminator.fr/)** — Free set power, Mireds/gels, photometry, and generator kVA toolbox
