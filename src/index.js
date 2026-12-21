@@ -6,8 +6,18 @@
  */
 import readline from "node:readline";
 
+function safeHttpsUrl(raw, fallback) {
+  try {
+    const u = new URL(raw || fallback);
+    if (u.protocol !== "https:") throw new Error("Only https:// endpoints are allowed");
+    return u.toString();
+  } catch {
+    return fallback;
+  }
+}
+
 const SERVER_INFO = { name: "lumographe-mcp", version: "1.0.0" };
-const REMOTE_MCP_URL = process.env.LUMOGRAPHE_MCP_URL || "https://mcp.lumographe.com/mcp";
+const REMOTE_MCP_URL = safeHttpsUrl(process.env.LUMOGRAPHE_MCP_URL, "https://mcp.lumographe.com/mcp");
 
 const TOOLS = [
   {
@@ -72,6 +82,7 @@ function toDip9(addr) {
 async function handleToolCall(name, args = {}) {
   if (name === "lumographe_server_info") {
     const res = await fetch("https://lumographe.com/server.json", {
+      signal: AbortSignal.timeout(15000),
       headers: { "User-Agent": "lumographe-mcp/1.0.0" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching lumographe.com/server.json`);
@@ -82,7 +93,7 @@ async function handleToolCall(name, args = {}) {
   if (name === "dmx_address_calculator") {
     const start = Number(args.start_address);
     const footprint = Number(args.footprint);
-    const count = Number(args.count ?? 1);
+    const count = Math.min(256, Math.max(1, Math.floor(Number(args.count ?? 1)) || 1));
     let universe = Number(args.universe ?? 1);
     let addr = start;
     const fixtures = [];
@@ -158,6 +169,7 @@ async function handleToolCall(name, args = {}) {
     }
     const res = await fetch(REMOTE_MCP_URL, {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json, text/event-stream",
