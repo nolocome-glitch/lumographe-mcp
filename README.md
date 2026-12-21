@@ -69,3 +69,16 @@ Add `https://mcp.lumographe.com/mcp` under **Settings → Connectors** and sign 
 - **[Luminator](https://luminator.fr/)** — Free set power, Mireds/gels, photometry, and generator kVA toolbox
 
 Built by [Côme Nolo](https://comenolo.fr/) (NOLO SAS, Paris).
+
+## Run Locally (Stdio / Docker)
+
+This repository includes a zero-dependency Node.js (>= 20) stdio MCP server () and  that exposes public discovery/utility tools alongside an authenticated remote Streamable HTTP bridge:
+
+```bash
+# Run directly with Node.js (zero npm install required)
+node src/index.js
+
+# Or build & run with Docker
+docker build -t lumographe-mcp .
+docker run -i --rm lumographe-mcp
+```

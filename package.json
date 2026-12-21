@@ -1,0 +1,21 @@
+{
+  "name": "@nolocome-glitch/lumographe-mcp",
+  "version": "1.0.0",
+  "description": "Open-source stdio MCP server and remote Streamable HTTP bridge for Lumographe DMX512 lighting console and 2D/3D lighting plot.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "lumographe-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nolocome-glitch/lumographe-mcp.git"
+  },
+  "homepage": "https://lumographe.com/mcp/"
+}
