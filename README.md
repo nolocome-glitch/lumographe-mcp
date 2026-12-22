@@ -1,4 +1,6 @@
 # Lumographe DMX MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nolocome-glitch-lumographe-mcp-0789be64/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nolocome-glitch-lumographe-mcp-0789be64)
+
 
 Official Model Context Protocol (MCP) & DMX API documentation for **[Lumographe](https://lumographe.com/)** — the offline-first 2D/3D lighting plot and live DMX512 console for film, TV, and live sets on macOS, Windows, iPadOS, iOS, and Android.
 
